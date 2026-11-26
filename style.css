@@ -1,0 +1,323 @@
+/* ========== RESET (removes default browser spacing) ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========== PAGE BACKGROUND ========== */
+body {
+    font-family: Roboto, "Segoe UI", Arial, sans-serif;  /* main font */
+    background: #f7f7f7;                                 /* page background color */
+    min-height: 100vh;
+}
+
+/* ========== CHAT WINDOW (the whole card) ========== */
+.chat-container {
+    position: fixed;
+    right: 25px;                         /* distance from the right edge */
+    bottom: 90px;                        /* distance from the bottom (sits above the launcher) */
+    width: 100%;
+    max-width: 430px;                    /* chat width */
+    height: 650px;                       /* chat height */
+    max-height: calc(100vh - 110px);     /* keeps it inside small screens */
+    background: #fff;
+    border: 1px solid #d8dddc;           /* thin border */
+    border-radius: 28px;                 /* roundness of the corners */
+    overflow: hidden;
+    display: none;                       /* hidden by default */
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);   /* soft shadow */
+    z-index: 1000;
+}
+
+/* Shows the chat when the "open" class is added by JavaScript */
+.chat-container.open {
+    display: flex;
+}
+
+/* ========== HEADER (green top section) ========== */
+.chat-header {
+    background: linear-gradient(to bottom, #2b5149 0%, #123b35 45%);   /* green gradient */
+    color: #fff;
+    padding: 22px 24px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo and name group */
+.hotel-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;                           /* space between logo and name */
+}
+
+/* Gold circle logo */
+.hotel-logo {
+    width: 54px;                         /* circle size */
+    height: 54px;
+    background: #d6b56d;                 /* gold color */
+    color: #123b35;                      /* letter color */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+/* Hotel name */
+.hotel-brand h2 {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+/* "Virtual Guest Assistant" subtitle */
+.hotel-brand p {
+    font-size: 16px;
+    margin-top: 2px;
+    color: #d5e2df;
+}
+
+/* X (close) button */
+.close-chat {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 32px;                     /* size of the X */
+    cursor: pointer;
+    align-self: flex-start;
+    line-height: 1;
+    padding: 0 6px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ========== ONLINE STATUS ========== */
+
+/* "Online" text row */
+.online-status {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 16px;
+    color: #d5e2df;
+    display: flex;
+    align-items: center;
+    gap: 10px;                           /* space between dot and text */
+}
+
+/* Fancy green dot (bright center with a glow) */
+.online-dot {
+    position: relative;
+    width: 12px;                         /* dot size (change both numbers together) */
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #b7f7cf, #22c55e 70%);   /* shiny green */
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);                            /* soft glow */
+}
+
+/* Ring that pulses outward from the dot */
+.online-dot::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #4ade80;                 /* ring color */
+    animation: pulse 1.8s ease-out infinite;   /* 1.8s = speed of the pulse */
+}
+
+/* The pulse animation (grows and fades out) */
+@keyframes pulse {
+    0%   { transform: scale(1);   opacity: 0.7; }
+    100% { transform: scale(3);   opacity: 0; }
+}
+
+/* Turns off the pulse for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .online-dot::after {
+        animation: none;
+    }
+}
+
+/* ========== CHAT BODY (cream area) ========== */
+.chat-body {
+    background: #f4f1e9;                 /* cream background */
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;                    /* scroll when messages fill the area */
+}
+
+/* "Welcome to Sunrise Hotel!" title */
+.chat-body h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 16px;
+}
+
+/* Welcome message text */
+.bot-text {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* ========== OPTIONS CARD (white box with the buttons) ========== */
+.options-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 24px;
+}
+
+/* "How can I help you?" */
+.options-card h4 {
+    font-size: 19px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 14px;
+}
+
+/* Quick option buttons */
+.option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 2px solid #e6e6e6;           /* button border */
+    border-radius: 22px;
+    padding: 16px 18px;
+    margin-bottom: 14px;                 /* space between buttons */
+    font-size: 19px;
+    font-family: inherit;
+    color: #123b35;                      /* button text color */
+    cursor: pointer;
+}
+
+/* No extra space under the last button */
+.option-btn:last-child {
+    margin-bottom: 0;
+}
+
+/* Button color when the mouse is over it */
+.option-btn:hover {
+    background: #f4f8f7;
+}
+
+/* ========== MESSAGE BUBBLES ========== */
+.msg {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* Visitor's messages (green, right side) */
+.msg.user {
+    background: #123b35;
+    color: #fff;
+    margin-left: auto;
+    border-bottom-right-radius: 6px;
+}
+
+/* Assistant's messages (white, left side) */
+.msg.bot {
+    background: #fff;
+    color: #333;
+    border-bottom-left-radius: 6px;
+}
+
+/* ========== INPUT AREA (typing box and Send button) ========== */
+.chat-input {
+    background: #fff;
+    padding: 20px 24px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Typing box */
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 19px;
+    font-family: inherit;
+    color: #333;
+    background: transparent;
+}
+
+/* "Type your message..." hint text color */
+.chat-input input::placeholder {
+    color: #888;
+}
+
+/* Send button */
+.chat-input button {
+    background: #123b35;
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 26px;
+    font-size: 19px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ========== FOOTER ("Powered by..." text) ========== */
+.chat-footer {
+    background: #fff;
+    text-align: center;
+    font-size: 17px;
+    color: #888;
+    padding: 18px 0 20px;
+    margin: 0 24px;
+    border-top: 1px solid #e5e5e5;       /* thin line above the text */
+}
+
+/* ========== "CHAT WITH US" BUTTON ========== */
+.chat-launcher {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    padding: 16px 22px;
+    background: #123b35;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* Hides the button while the chat is open */
+.chat-launcher.hidden {
+    display: none;
+}
+
+/* ========== MOBILE VIEW (phones and small screens) ========== */
+@media (max-width: 480px) {
+    /* Chat fills the whole phone screen */
+    .chat-container {
+        right: 0;
+        bottom: 0;
+        max-width: none;
+        max-height: none;
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    /* Moves the "Chat with us" button closer to the corner */
+    .chat-launcher {
+        bottom: 15px;
+        right: 15px;
+    }
+}

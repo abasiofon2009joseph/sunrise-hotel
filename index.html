@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Text shown on the browser tab (change the hotel name here) -->
+<title>Sunrise Hotel</title>
+
+<!-- Connects the design file (style.css). Keep it in the same folder -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== CHAT WINDOW (hidden until "Chat with us" is clicked) ========== -->
+<div class="chat-container" id="chat">
+
+    <!-- ===== HEADER (green top section) ===== -->
+    <div class="chat-header">
+
+        <!-- Logo and hotel name -->
+        <div class="hotel-brand">
+            <!-- The letter inside the gold circle (change "S" to your logo letter) -->
+            <div class="hotel-logo">S</div>
+            <div>
+                <!-- Hotel name -->
+                <h2>Sunrise Hotel</h2>
+                <!-- Subtitle under the name -->
+                <p>Virtual Guest Assistant</p>
+            </div>
+        </div>
+
+        <!-- X button that closes the chat (do not remove id="closeChat") -->
+        <button type="button" class="close-chat" id="closeChat" aria-label="Close chat">&times;</button>
+
+        <!-- Online status: the pulsing green dot and the word "Online" -->
+        <div class="online-status">
+            <span class="online-dot"></span>
+            Online
+        </div>
+    </div>
+
+    <!-- ===== CHAT BODY (cream area where messages appear) ===== -->
+    <div class="chat-body" id="chatBody">
+
+        <!-- Welcome title -->
+        <h3>Welcome to Sunrise Hotel!</h3>
+
+        <!-- Welcome message from the assistant -->
+        <p class="bot-text">Hello! I'm your virtual assistant. How can I make your stay more comfortable?</p>
+
+        <!-- White card holding the quick buttons -->
+        <div class="options-card">
+            <h4>How can I help you?</h4>
+
+            <!-- Quick option buttons (edit the text, or copy a line to add a new button) -->
+            <button class="option-btn">View our rooms</button>
+            <button class="option-btn">Check room prices</button>
+            <button class="option-btn">Make a reservation</button>
+            <button class="option-btn">Hotel facilities</button>
+        </div>
+    </div>
+
+    <!-- ===== MESSAGE INPUT (typing box and Send button) ===== -->
+    <div class="chat-input">
+        <!-- The text shown inside the box before typing is the placeholder -->
+        <input type="text" id="messageInput" placeholder="Type your message...">
+        <button id="sendBtn">Send</button>
+    </div>
+
+    <!-- ===== FOOTER (small gray text at the bottom) ===== -->
+    <div class="chat-footer">Powered by Sunrise Hotel AI Assistant</div>
+</div>
+
+<!-- ========== "CHAT WITH US" BUTTON (what visitors see first) ========== -->
+<button class="chat-launcher" id="launcher">Chat with us</button>
+
+<!-- Connects the JavaScript file (script.js). Keep it in the same folder -->
+<script src="script.js"></script>
+</body>
+</html>
